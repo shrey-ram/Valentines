@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5f8 50%, #ffe4ec 100%);
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 15s infinite ease-in-out;
+            opacity: 0.3;
+            color: #ff6b95;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main content */
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 107, 149, 0.2);
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .question {
+            font-size: 32px;
+            color: #d63384;
+            margin-bottom: 40px;
+            line-height: 1.4;
+            font-weight: normal;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b95 0%, #ff8fab 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 149, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 149, 0.5);
+        }
+
+        .btn-no {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 2px solid #dee2e6;
+            position: relative;
+        }
+
+        .btn-no.runaway {
+            position: fixed;
+            z-index: 100;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #ff6b95;
+            min-height: 20px;
+            font-style: italic;
+        }
+
+        /* Success screen */
+        .success-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b95 0%, #ff8fab 50%, #ffc3d7 100%);
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-screen.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .success-content {
+            text-align: center;
+            color: white;
+            padding: 40px;
+        }
+
+        .success-hearts {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: bounce 0.6s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .success-message {
+            font-size: 36px;
+            line-height: 1.5;
+            max-width: 600px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .success-sub {
+            margin-top: 30px;
+            font-size: 60px;
+        }
+
+        /* Confetti animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b95;
+            animation: confetti-fall 3s linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Main content -->
+    <div class="container">
+        <div class="question-card">
+            <div class="heart-icon">💕</div>
+            <h1 class="question">Will you be my Valentine?</h1>
+            <div class="buttons-container">
+                <button class="btn btn-yes" id="yesBtn">Yes 💖</button>
+                <button class="btn btn-no" id="noBtn">No</button>
+            </div>
+            <p class="message" id="message"></p>
+        </div>
+    </div>
+
+    <!-- Success screen -->
+    <div class="success-screen" id="successScreen">
+        <div class="success-content">
+            <div class="success-hearts">💕💖💕</div>
+            <p class="success-message">Thank you for being my Valentine now and forever bangaram!</p>
+            <div class="success-sub">🥰</div>
+        </div>
+    </div>
+
+    <script>
+        // Encouraging messages when No button dodges
+        const messages = [
+            "Are you sure? 🥺",
+            "Think again! 💭",
+            "Really? 😢",
+            "But whyyy? 💔",
+            "Please reconsider! 🙏",
+            "Come on! 😊",
+            "Pretty please? 🌹",
+            "I know you want to! 😉",
+            "Just click Yes! 💕",
+            "You're breaking my heart! 💔",
+            "One more chance? 🥹",
+            "I believe in us! ✨"
+        ];
+
+        let messageIndex = 0;
+        let yesScale = 1;
+        let dodgeCount = 0;
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const messageEl = document.getElementById('message');
+        const successScreen = document.getElementById('successScreen');
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const hearts = ['💕', '💖', '💗', '💓', '❤️', '🩷'];
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Move No button to random position
+        function moveNoButton() {
+            const btn = noBtn;
+            const btnWidth = btn.offsetWidth;
+            const btnHeight = btn.offsetHeight;
+            
+            // Add runaway class for fixed positioning
+            btn.classList.add('runaway');
+            
+            // Calculate safe boundaries
+            const maxX = window.innerWidth - btnWidth - 20;
+            const maxY = window.innerHeight - btnHeight - 20;
+            
+            // Random position
+            const newX = Math.max(20, Math.random() * maxX);
+            const newY = Math.max(20, Math.random() * maxY);
+            
+            btn.style.left = newX + 'px';
+            btn.style.top = newY + 'px';
+            
+            // Update message
+            messageEl.textContent = messages[messageIndex % messages.length];
+            messageIndex++;
+            
+            // Increase Yes button size
+            dodgeCount++;
+            yesScale = 1 + (dodgeCount * 0.1);
+            yesBtn.style.transform = `scale(${Math.min(yesScale, 2)})`;
+        }
+
+        // No button event listeners
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // Yes button click handler
+        yesBtn.addEventListener('click', function() {
+            successScreen.classList.add('show');
+            createConfetti();
+        });
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#ff6b95', '#ff8fab', '#ffc3d7', '#fff', '#ffd700', '#ff69b4'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (5 + Math.random() * 10) + 'px';
+                    confetti.style.height = (5 + Math.random() * 10) + 'px';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    // Remove confetti after animation
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 30);
+            }
+        }
+
+        // Initialize floating hearts
+        createFloatingHearts();
+
+        // Handle window resize for No button
+        window.addEventListener('resize', function() {
+            if (noBtn.classList.contains('runaway')) {
+                moveNoButton();
+            }
+        });
+    </script>
+</body>
+</html>
